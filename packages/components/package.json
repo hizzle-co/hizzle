@@ -45,6 +45,6 @@
 		"access": "public"
 	},
 	"devDependencies": {
-		"puppeteer-core": "^25.10.0"
+		"puppeteer-core": "^26.0.0"
 	}
 }
