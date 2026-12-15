@@ -11,6 +11,12 @@ import type { IconKey as DashiconIconKey } from '@wordpress/components/src/dashi
 import type { ISetting } from '../setting';
 
 export interface smartTag {
+	/** Whether the field contains a list of values. */
+	is_multiple?: boolean;
+
+	/** Suggested values for open-ended list fields. */
+	suggestions?: string[];
+
 	/**
 	 * Attributes supported by the merge tag, keyed by attribute name.
 	 */
@@ -91,24 +97,24 @@ export interface smartTag {
  * Prepares merge tag groups from the available merge tags.
  *
  */
-export const useMergeTagGroups = (availableSmartTags: smartTag[]) => {
-	return useMemo(() => {
-		if (!Array.isArray(availableSmartTags)) {
+export const useMergeTagGroups = ( availableSmartTags: smartTag[] ) => {
+	return useMemo( () => {
+		if ( !Array.isArray( availableSmartTags ) ) {
 			return {};
 		}
 
 		const groups: Record<string, smartTag[]> = {};
 
-		availableSmartTags.forEach((smartTag) => {
+		availableSmartTags.forEach( ( smartTag ) => {
 			const group = smartTag.group ? smartTag.group : 'General';
 
-			if (!Array.isArray(groups[group])) {
-				groups[group] = [];
+			if ( !Array.isArray( groups[ group ] ) ) {
+				groups[ group ] = [];
 			}
 
-			groups[group].push(smartTag);
-		});
+			groups[ group ].push( smartTag );
+		} );
 
 		return groups;
-	}, [availableSmartTags]);
+	}, [ availableSmartTags ] );
 };
