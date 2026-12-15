@@ -26,23 +26,24 @@ import type { DropdownMenuProps } from '@wordpress/components/src/dropdown-menu/
 import { SettingProps, ISetting, Setting } from '..';
 import { useMergeTagGroups, smartTag } from '.';
 import { attributesToMergeTag, getMergeTagValue } from '../utils';
+import { InlineMergeTagMenu } from './inline-merge-tag-menu';
 import { sanitizeHtml } from '../utils/sanitize-html';
 
 export interface MergeTagSettingsProps {
 	/** The merge tag attribute definitions to display. */
-	settings: Record<string, ISetting>;
+	settings: Record< string, ISetting >;
 	/** Whether the merge tag is guaranteed to return a value. */
 	neverEmpty?: boolean;
 	/** The object containing the saved attribute values. */
-	saved: Record<string, unknown>;
+	saved: Record< string, unknown >;
 	/** Updates the saved attribute values. */
-	setAttributes: ( attributes: Record<string, unknown> ) => void;
+	setAttributes: ( attributes: Record< string, unknown > ) => void;
 	/** Optional property containing the attribute values. */
 	prop?: string;
 	/** Smart tags available inside attribute inputs. */
 	availableSmartTags?: smartTag[];
 	/** Optional Setting implementation used to render each attribute. */
-	SettingComponent?: React.ComponentType<SettingProps>;
+	SettingComponent?: React.ComponentType< SettingProps >;
 }
 
 /**
@@ -60,7 +61,7 @@ export function MergeTagSettings( {
 	return (
 		<>
 			{ Object.entries( settings )
-				.filter( ( [ key ] ) => !neverEmpty || 'default' !== key )
+				.filter( ( [ key ] ) => ! neverEmpty || 'default' !== key )
 				.map( ( [ key, setting ] ) => (
 					<SettingComponent
 						key={ key }
@@ -76,7 +77,9 @@ export function MergeTagSettings( {
 	);
 }
 
-interface UseMergeTagsProps extends Omit<DropdownMenuProps, 'label'> {
+interface UseMergeTagsProps extends Omit< DropdownMenuProps, 'label' > {
+	/** Render a link suitable for inline field help. */
+	inline?: boolean;
 	/**
 	 * The available smart tags.
 	 */
@@ -118,8 +121,9 @@ interface UseMergeTagsProps extends Omit<DropdownMenuProps, 'label'> {
  */
 export const useMergeTags = ( {
 	availableSmartTags = [],
-	onMergeTagClick = () => { },
+	onMergeTagClick = () => {},
 	raw = false,
+	inline = false,
 	openingDelimiter = '[[',
 	closingDelimiter = ']]',
 	icon = 'shortcode',
@@ -127,16 +131,17 @@ export const useMergeTags = ( {
 	...dropdownProps
 }: UseMergeTagsProps ) => {
 	const [ searchTerm, setSearchTerm ] = useState( '' );
-	const [ selectedSmartTag, setSelectedSmartTag ] = useState<smartTag | null>(
-		null
+	const [ selectedSmartTag, setSelectedSmartTag ] =
+		useState< smartTag | null >( null );
+	const [ attributes, setAttributes ] = useState< Record< string, unknown > >(
+		{}
 	);
-	const [ attributes, setAttributes ] = useState<Record<string, unknown>>( {} );
 	const groups = useMergeTagGroups( availableSmartTags );
 	const totalGroups = Object.keys( groups ).length;
 
 	// Filter groups based on search term
 	const filteredGroups = useMemo( () => {
-		if ( !searchTerm ) return groups;
+		if ( ! searchTerm ) return groups;
 
 		const searchLower = searchTerm.toLowerCase();
 		const filtered: typeof groups = {};
@@ -161,7 +166,7 @@ export const useMergeTags = ( {
 	const hasResults = Object.keys( filteredGroups ).length > 0;
 	const getAttributes = ( item: smartTag ) =>
 		Object.entries( item.attributes || {} ).filter(
-			( [ key ] ) => !item.never_empty || 'default' !== key
+			( [ key ] ) => ! item.never_empty || 'default' !== key
 		);
 	const configureSmartTag = ( item: smartTag ) => {
 		setAttributes(
@@ -177,14 +182,22 @@ export const useMergeTags = ( {
 	};
 	const insertSmartTag = (
 		item: smartTag,
-		configuredAttributes?: Record<string, unknown>
+		configuredAttributes?: Record< string, unknown >
 	) => {
 		const full = configuredAttributes
-			? attributesToMergeTag( configuredAttributes, item.smart_tag, openingDelimiter, closingDelimiter )
+			? attributesToMergeTag(
+					configuredAttributes,
+					item.smart_tag,
+					openingDelimiter,
+					closingDelimiter
+				)
 			: `${ openingDelimiter }${ getMergeTagValue( item ) }${ closingDelimiter }`;
 		const value = raw
 			? configuredAttributes
-				? full.slice( openingDelimiter.length, -closingDelimiter.length )
+				? full.slice(
+						openingDelimiter.length,
+						-closingDelimiter.length
+					)
 				: item.smart_tag
 			: full;
 
@@ -193,23 +206,30 @@ export const useMergeTags = ( {
 
 	// If we have merge tags, show the merge tags button.
 	let inserter: React.ReactNode = null;
+	const Menu = inline ? InlineMergeTagMenu : DropdownMenu;
 
 	if ( totalGroups > 0 ) {
 		inserter = (
-			<DropdownMenu icon={ icon } label={ label } { ...dropdownProps }>
+			<Menu icon={ icon } label={ label } { ...dropdownProps }>
 				{ ( { onClose } ) => (
 					<VStack style={ { minWidth: 200 } }>
 						{ selectedSmartTag ? (
 							<>
 								<Button
 									variant="link"
-									onClick={ () => setSelectedSmartTag( null ) }
+									onClick={ () =>
+										setSelectedSmartTag( null )
+									}
 								>
 									Go Back
 								</Button>
-								<RawHTML>{ sanitizeHtml( selectedSmartTag.label ) }</RawHTML>
+								<RawHTML>
+									{ sanitizeHtml( selectedSmartTag.label ) }
+								</RawHTML>
 								<MergeTagSettings
-									settings={ selectedSmartTag.attributes || {} }
+									settings={
+										selectedSmartTag.attributes || {}
+									}
 									neverEmpty={ selectedSmartTag.never_empty }
 									saved={ attributes }
 									setAttributes={ ( updated ) =>
@@ -269,70 +289,69 @@ export const useMergeTags = ( {
 													}
 													key={ group }
 												>
-													{ filteredGroups[ group ].map(
-														( item ) => {
-															const isPremium =
-																item.isPremium;
-															const itemLabel =
-																isPremium
-																	? `${ item.label } - Premium`
-																	: item.label;
+													{ filteredGroups[
+														group
+													].map( ( item ) => {
+														const isPremium =
+															item.isPremium;
+														const itemLabel =
+															isPremium
+																? `${ item.label } - Premium`
+																: item.label;
 
-															return (
-																<MenuItem
-																	icon={
-																		isPremium
-																			? lock
-																			: item.icon ||
+														return (
+															<MenuItem
+																icon={
+																	isPremium
+																		? lock
+																		: item.icon ||
 																			next
-																	}
-																	iconPosition="left"
-																	label="Click to add dynamic value"
-																	showTooltip
-																	disabled={
+																}
+																iconPosition="left"
+																label="Click to add dynamic value"
+																showTooltip
+																disabled={
+																	isPremium
+																}
+																onClick={ () => {
+																	if (
 																		isPremium
-																	}
-																	onClick={ () => {
-																		if (
-																			isPremium
-																		)
-																			return;
+																	)
+																		return;
 
-																		if (
-																			getAttributes(
-																				item
-																			)
-																				.length
-																		) {
-																			configureSmartTag(
-																				item
-																			);
-																		} else {
-																			insertSmartTag(
-																				item
-																			);
-																			onClose();
-																		}
-																	} }
-																	key={
-																		item.smart_tag
+																	if (
+																		getAttributes(
+																			item
+																		).length
+																	) {
+																		configureSmartTag(
+																			item
+																		);
+																	} else {
+																		insertSmartTag(
+																			item
+																		);
+																		onClose();
 																	}
-																>
-																	<RawHTML>
-																		{
-																			sanitizeHtml( itemLabel )
-																		}
-																	</RawHTML>
-																</MenuItem>
-															);
-														}
-													) }
+																} }
+																key={
+																	item.smart_tag
+																}
+															>
+																<RawHTML>
+																	{ sanitizeHtml(
+																		itemLabel
+																	) }
+																</RawHTML>
+															</MenuItem>
+														);
+													} ) }
 												</MenuGroup>
 											)
 										) }
 									</>
 								) }
-								{ !hasResults && (
+								{ ! hasResults && (
 									<MenuGroup>
 										<MenuItem disabled>
 											No matching items found
@@ -343,7 +362,7 @@ export const useMergeTags = ( {
 						) }
 					</VStack>
 				) }
-			</DropdownMenu>
+			</Menu>
 		);
 	}
 

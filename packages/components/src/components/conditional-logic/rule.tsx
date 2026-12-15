@@ -24,7 +24,15 @@ import {
 	smartTag as SmartTagType,
 } from '../hooks';
 
-const NON_OPTION_CONDITIONS = [ 'is_empty', 'is_between', 'is_not_empty', 'begins_with', 'ends_with' ];
+import { ConditionalTokenValue } from './token-value';
+
+const NON_OPTION_CONDITIONS = [
+	'is_empty',
+	'is_between',
+	'is_not_empty',
+	'begins_with',
+	'ends_with',
+];
 
 /**
  * A single conditional logic rule.
@@ -58,7 +66,10 @@ type ConditionalLogicRuleProps = {
 	availableSmartTags: Record<string, SmartTagType>;
 	mergeTagsArray: SmartTagType[];
 	index: number;
-	updateRule: ( index: number, value: Partial<ConditionalLogicRule> ) => void;
+	updateRule: (
+		index: number,
+		value: Partial<ConditionalLogicRule>
+	) => void;
 	removeRule: ( index: number ) => void;
 };
 
@@ -109,7 +120,8 @@ export const ConditionalLogicRule: React.FC<ConditionalLogicRuleProps> = (
 	/**
 	 * The full rule.
 	 */
-	const ruleFull: string = rule.full ?? ( rule.type ? `[[${ rule.type }]]` : '' );
+	const ruleFull: string =
+		rule.full ?? ( rule.type ? `[[${ rule.type }]]` : '' );
 
 	/**
 	 * The closing bracket index of the rule.
@@ -227,7 +239,10 @@ export const ConditionalLogicRule: React.FC<ConditionalLogicRuleProps> = (
 				Array.isArray( string ) ? string : string.split( /[\s,]+/ );
 
 			// Check deprecated alternatives.
-			if ( value.deprecated && split( value.deprecated ).includes( tag ) ) {
+			if (
+				value.deprecated &&
+				split( value.deprecated ).includes( tag )
+			) {
 				return value;
 			}
 		}
@@ -243,6 +258,15 @@ export const ConditionalLogicRule: React.FC<ConditionalLogicRuleProps> = (
 
 	// Checks whether the selected condition type has options.
 	const hasOptions = !hasMultipleTags && availableOptions.length > 1;
+
+	// Only plain list fields use tokens; composed expressions retain the text editor.
+	const hasTokenValue =
+		!hasMultipleTags &&
+		!!smartTag?.is_multiple &&
+		ruleFull.trim() === '[[' + rule.type + ']]' &&
+		[ 'is', 'is_not', 'contains', 'does_not_contain' ].includes(
+			rule.condition || 'is'
+		);
 
 	// Contains data type.
 	const dataType = hasMultipleTags
@@ -262,7 +286,10 @@ export const ConditionalLogicRule: React.FC<ConditionalLogicRuleProps> = (
 					return;
 				}
 
-				if ( 'any' === comparison_type || comparison_type == dataType ) {
+				if (
+					'any' === comparison_type ||
+					comparison_type == dataType
+				) {
 					types.push( {
 						label: comparisons[ key ].name,
 						value: key,
@@ -270,7 +297,7 @@ export const ConditionalLogicRule: React.FC<ConditionalLogicRuleProps> = (
 				}
 			} );
 			return types;
-		}, [ dataType, comparisons ] ),
+		}, [ dataType, comparisons, hasOptions ] ),
 		__( 'Select a comparison', 'newsletter-optin-box' )
 	);
 
@@ -279,10 +306,18 @@ export const ConditionalLogicRule: React.FC<ConditionalLogicRuleProps> = (
 
 	// Track whether user wants to use custom value instead of dropdown options.
 	// Defaults to true if rule.value is set and there is no matching option.
-	const [ useCustomValue, setUseCustomValue ] = useState( rule.value && hasOptions && availableOptions.find( ( option ) => option.value === rule.value ) === undefined );
+	const [ useCustomValue, setUseCustomValue ] = useState(
+		!hasTokenValue &&
+		rule.value &&
+		hasOptions &&
+		availableOptions.find(
+			( option ) => option.value === rule.value
+		) === undefined
+	);
 
 	// Show input control when using custom value or when there are no options.
-	const showInputControl = !hasOptions || useCustomValue;
+	const showInputControl =
+		( !hasOptions && !hasTokenValue ) || useCustomValue;
 
 	return (
 		<HStack justify="flex-start" alignment="flex-start" wrap expanded>
@@ -317,7 +352,19 @@ export const ConditionalLogicRule: React.FC<ConditionalLogicRuleProps> = (
 
 			{ !skipValue && (
 				<div style={ { minWidth: 320 } }>
-					{ hasOptions && !useCustomValue && (
+					{ hasTokenValue && !useCustomValue && (
+						<ConditionalTokenValue
+							value={ rule.value }
+							onChange={ updateValue }
+							options={ availableOptions.filter(
+								( option ) => option.value !== ''
+							) }
+							suggestions={ smartTag?.suggestions }
+							availableSmartTags={ mergeTagsArray }
+						/>
+					) }
+
+					{ hasOptions && !hasTokenValue && !useCustomValue && (
 						<SelectControl
 							label={ __( 'Value', 'newsletter-optin-box' ) }
 							hideLabelFromVision={ true }
@@ -346,15 +393,29 @@ export const ConditionalLogicRule: React.FC<ConditionalLogicRuleProps> = (
 						/>
 					) }
 
-					{ hasOptions && (
+					{ ( hasOptions || hasTokenValue ) && (
 						<Button
-							onClick={ () => setUseCustomValue( prev => !prev ) }
+							onMouseDown={ ( event ) => event.preventDefault() }
+							onClick={ () =>
+								setUseCustomValue( ( prev ) => !prev )
+							}
 							size="compact"
 							variant="link"
 							text={
 								useCustomValue
-									? __( 'Select from dropdown', 'newsletter-optin-box' )
-									: __( 'Provide a custom value', 'newsletter-optin-box' )
+									? hasTokenValue
+										? __(
+											'Select values',
+											'newsletter-optin-box'
+										)
+										: __(
+											'Select from dropdown',
+											'newsletter-optin-box'
+										)
+									: __(
+										'Provide a custom value',
+										'newsletter-optin-box'
+									)
 							}
 						/>
 					) }
