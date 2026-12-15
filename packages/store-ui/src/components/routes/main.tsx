@@ -61,7 +61,8 @@ const RefreshRecords = ( { namespace, collection } ) => {
  */
 const Layout = (): React.ReactNode => {
 	const { config: { namespace, collection, labels, routes, fills, permissions } } = useProvidedCollectionConfig();
-	const { path } = useRoute();
+	const { path, params } = useRoute();
+	const isRecord = !!params?.get( 'recordId' );
 
 	const basePath = `/${ namespace }/${ collection }`;
 
@@ -104,7 +105,7 @@ const Layout = (): React.ReactNode => {
 
 	return (
 		<>
-			<HStack wrap>
+			<HStack wrap className={ isRecord ? 'hizzlewp-record-toolbar' : undefined }>
 
 				<ErrorBoundary>
 					<HStack expanded={ false } spacing={ 2 } justify="flex-start" wrap>
@@ -112,7 +113,8 @@ const Layout = (): React.ReactNode => {
 							basePath !== path ? (
 								<>
 									<Button
-										variant="primary"
+										variant={ isRecord ? 'secondary' : 'primary' }
+									size={ isRecord ? 'compact' : undefined }
 										onClick={ goToCollectionIndex }
 										icon={ arrowLeft }
 										label={ labels?.view_items || 'View Items' }
@@ -120,9 +122,9 @@ const Layout = (): React.ReactNode => {
 										__next40pxDefaultSize
 									/>
 
-									<span>
+									<div>
 										<Slot name={ `${ basePath }/title` } />
-									</span>
+									</div>
 								</>
 							) : (
 								<>
@@ -157,6 +159,8 @@ const Layout = (): React.ReactNode => {
 					) }
 				</ErrorBoundary>
 			</HStack>
+			{ /* Record navigation lives outside the content card so tabs and content have separate surfaces. */ }
+			<Slot name={ `${ basePath }/before-content` } />
 			<Card isRounded={ false }>
 
 				<ErrorBoundary>
