@@ -62,6 +62,7 @@ export const Tabs = () => {
                     expanded={ false }
                     spacing={ 0 }
                     alignment="stretch"
+                    justify="flex-start"
                     onNavigate={ onTabSelect }
                     wrap
                 >
@@ -76,9 +77,7 @@ export const Tabs = () => {
                         </Button>
                     ) ) }
                 </HStack>
-            ) : (
-                <>{ labels?.singular_name || 'Item' }</>
-            ) }
+            ) : null }
         </ErrorBoundary >
     );
 };
