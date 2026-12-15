@@ -3,7 +3,9 @@
 	"version": "1.7.0",
 	"description": "Reusable React UI components for WordPress plugins",
 	"scripts": {
-		"test:security": "node --test test/sanitize-html.cjs"
+		"test:security": "node --test test/sanitize-html.cjs",
+		"test:timeline": "node --test test/timeline.cjs",
+		"test:timeline:unit": "node --test test/timeline-render.cjs"
 	},
 	"author": "picocodes",
 	"license": "GPL-2.0-or-later",
