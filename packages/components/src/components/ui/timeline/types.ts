@@ -7,7 +7,7 @@ export type TimelineTone = 'neutral' | 'success' | 'warning' | 'error';
 export interface TimelineEntry {
 	/** Stable identity, including a source prefix when combining data sources. */
 	id: string | number;
-	/** Optional run-summary marker; all events share the same compact card surface. */
+	/** Optional run-summary marker; routine events render directly alongside the rail. */
 	variant?: 'compact' | 'card';
 	status?: React.ReactNode;
 	meta?: React.ReactNode;
