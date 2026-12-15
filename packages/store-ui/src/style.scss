@@ -1,4 +1,6 @@
-﻿@use './components/routes/view-record/overview/style.scss';
+@use './components/routes/view-record/overview/style.scss';
+
+@use './components/routes/view-record/style.scss' as record;
 
 :root {
 	--hizzle-radius-sm: 6px;

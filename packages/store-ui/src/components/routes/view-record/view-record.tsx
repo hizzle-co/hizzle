@@ -16,6 +16,7 @@ import { useProvidedCollectionConfig, useCollectionRecord, useProvidedRecordId, 
  * Local dependencies
  */
 import { Tabs } from "./tabs";
+import { RecordHeader } from "./header";
 import { ItemActions } from "../records-table/item-actions";
 
 
@@ -87,10 +88,13 @@ export const ViewRecord: React.FC = () => {
     return (
         <>
             <Fill name={ `/${ namespace }/${ collection }/title` }>
-                <Tabs />
+                <RecordHeader />
             </Fill>
             <CheckRecord namespace={ namespace } collection={ collection } recordId={ recordId }>
                 <RecordActions namespace={ namespace } collection={ collection } recordId={ recordId } />
+                <Fill name={ `/${ namespace }/${ collection }/before-content` }>
+                    <Tabs />
+                </Fill>
                 <Outlet path="/:namespace/:collection/:recordId" />
             </CheckRecord>
         </>
