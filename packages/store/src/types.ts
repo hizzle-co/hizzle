@@ -132,82 +132,123 @@ export type RecordProp = {
 /**
  * A single tab in the "View record screen".
  */
-export type CollectionTab = {
-	/**
-	 * The title of the tab.
-	 */
+export type CollectionTabBase = {
+	/** Tab title. */
 	title: string;
-
-	/**
-	 * Tab type.
-	 */
-	type: 'table';
-
-	/**
-	 * Empty message (if type is table).
-	 */
+	/** Empty-state text for data-backed tabs. */
 	emptyMessage?: string;
+};
+
+/** Column definitions for a table tab. */
+export type CollectionTabHeaders = {
+	/**
+	 * The label of the header.
+	 */
+	label: string;
 
 	/**
-	 * The table headers to display ( if type is table ).
+	 * The record prop.
 	 */
-	headers: {
-		/**
-		 * The label of the header.
-		 */
-		label: string;
+	name: string;
 
-		/**
-		 * The record prop.
-		 */
-		name: string;
+	/**
+	 * Whether this is the primary column.
+	 */
+	is_primary?: boolean;
 
-		/**
-		 * Whether this is the primary column.
-		 */
-		is_primary?: boolean;
+	/**
+	 * Whether this is a badge column.
+	 */
+	is_badge?: boolean;
 
-		/**
-		 * Whether this is a badge column.
-		 */
-		is_badge?: boolean;
+	/**
+	 * Whether this is a numeric column.
+	 */
+	is_numeric?: boolean;
 
-		/**
-		 * Whether this is a numeric column.
-		 */
-		is_numeric?: boolean;
+	/**
+	 * Whether this is a boolean column.
+	 */
+	is_boolean?: boolean;
 
-		/**
-		 * Whether this is a boolean column.
-		 */
-		is_boolean?: boolean;
+	/**
+	 * The URL to link to.
+	 */
+	url?: string;
 
-		/**
-		 * The URL to link to.
-		 */
-		url?: string;
+	/**
+	 * The alignment of the column.
+	 */
+	align?: 'left' | 'center' | 'right';
 
-		/**
-		 * The alignment of the column.
-		 */
-		align?: 'left' | 'center' | 'right';
+	/**
+	 * Whether this column displays a list of values.
+	 */
+	is_list?: boolean;
 
-		/**
-		 * Whether this column displays a list of values.
-		 */
-		is_list?: boolean;
+	/**
+	 * The item template for each list item.
+	 */
+	item?: string;
 
-		/**
-		 * The item template for each list item.
-		 */
-		item?: string;
+	/**
+	 * The arguments for the item template.
+	 */
+	args?: string[];
+}[];
 
-		/**
-		 * The arguments for the item template.
-		 */
-		args?: string[];
-	}[];
+/** A table tab; headers describe rows returned by the existing tab endpoint. */
+export type CollectionTableTab = CollectionTabBase & {
+	type: 'table';
+	headers: CollectionTabHeaders;
+};
+
+/** A timeline tab; its endpoint returns an array of CollectionTimelineEntry records. */
+export type CollectionTimelineTab = CollectionTabBase & {
+	type: 'timeline';
+};
+
+/** An extension-provided tab rendered through the existing Slot/Fill interface. */
+export type CollectionSlotTab = CollectionTabBase & {
+	type: 'slot';
+};
+
+/** Plain text by default; opt into sanitized HTML with an explicit rendered value. */
+export type CollectionTimelineContent = string | number | { rendered: string };
+
+/** Serializable event returned by a timeline tab callback, already ordered for display. */
+export interface CollectionTimelineEntry {
+	/** Stable ID; prefix with the source when combining logs and tasks. */
+	id: string | number;
+	/** Optional presentation and output for run cards. */
+	variant?: 'compact' | 'card';
+	status?: string;
+	meta?: string;
+	action?: { label: string; href: string };
+	logs?: string[];
+	/** Short event description, optionally with formatted navigation links. */
+	title: CollectionTimelineContent;
+	/** Optional localized day/group label. */
+	group?: string;
+	/** ISO timestamp for the time element. */
+	dateTime?: string;
+	/** Localized visible date/time. */
+	dateLabel?: string;
+	/** Decorative dashicon name or image URL. */
+	icon?: string;
+	/** Optional supporting information. */
+	description?: CollectionTimelineContent;
+	/** Optional collapsed details, such as an error reason. */
+	details?: CollectionTimelineContent;
+	/** Accessible label for the details toggle. */
+	detailsLabel?: string;
+	/** Emphasis supplements the text; it does not determine the event label. */
+	tone?: 'neutral' | 'success' | 'warning' | 'error';
 }
+
+/** Supported built-in record tabs and the extension slot. */
+export type CollectionTab =
+	CollectionTableTab | CollectionTimelineTab | CollectionSlotTab;
 
 /**
  * The config of a collection.
