@@ -2,6 +2,8 @@
 
 This package displays data provided by the `@hizzlewp/store` package.
 
+Record tabs support tables, timelines, and extension slots. See the [timeline tab contract](src/components/routes/view-record/tab-content/timeline/README.md) for configuration and callback examples.
+
 ### Installation
 
 ```bash
