@@ -13,7 +13,7 @@ import { sprintf } from "@wordpress/i18n";
  * HizzleWP dependencies
  */
 import { useCollectionRecordTabContent } from '@hizzlewp/store';
-import type { CollectionTab } from "@hizzlewp/store";
+import type { CollectionTableTab } from "@hizzlewp/store";
 import type { TableProviderProps } from '@hizzlewp/records';
 import { ErrorBoundary, sanitizeHtml } from "@hizzlewp/components";
 import { Records as RecordsTable } from '@hizzlewp/records';
@@ -25,7 +25,7 @@ import { updateQueryString } from "@hizzlewp/history";
 import getEnumBadge from "../../records-table/enum-colors";
 import { hasCollectionNavigationLink } from "../../records-table/display-cell";
 
-const prepareSearchValue = ( row: Record<string, any>, header: CollectionTab[ 'headers' ][ number ] ) => {
+const prepareSearchValue = ( row: Record<string, any>, header: CollectionTableTab[ 'headers' ][ number ] ) => {
     const { is_list, item, args, is_boolean, label } = header;
 
     const value = row[ header.name ];
@@ -59,7 +59,7 @@ const prepareSearchValue = ( row: Record<string, any>, header: CollectionTab[ 'h
  * @param {Object} props
  * @returns The cell.
  */
-const DisplayCell = ( { row, header, headerKey }: { row: Record<string, any>, header: CollectionTab[ 'headers' ][ number ], headerKey: string } ) => {
+const DisplayCell = ( { row, header, headerKey }: { row: Record<string, any>, header: CollectionTableTab[ 'headers' ][ number ], headerKey: string } ) => {
 
     const { is_list, item, args, is_primary, url, is_boolean, is_badge } = header;
     const value = row[ headerKey ];
@@ -164,7 +164,7 @@ type TableProps = {
     collection: string;
     recordId: string;
     tabName: string;
-    tab: CollectionTab;
+    tab: CollectionTableTab;
 }
 
 /**
