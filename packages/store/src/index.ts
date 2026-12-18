@@ -39,3 +39,5 @@ export * from './types';
 export { getRawValue } from './utils';
 
 export { normalizeCollectionQuery } from './collection/get-query-parts';
+
+export { addCollectionQueryArgs } from './collection/request';
