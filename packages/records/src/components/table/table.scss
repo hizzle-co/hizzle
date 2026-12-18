@@ -57,4 +57,12 @@ table.hizzlewp-records-view-table {
             justify-content: center;
         }
     }
+
+    .hizzlewp-records-view-table__date_created:last-of-type {
+        text-align: right;
+
+        .hizzlewp-records-view-table__cell-content-wrapper {
+            justify-content: flex-end;
+        }
+    }
 }
