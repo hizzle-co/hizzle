@@ -32,10 +32,10 @@
 		"@hizzlewp/components": "^1.7.1",
 		"@hizzlewp/history": "^1.5.1",
 		"@hizzlewp/interface": "^1.7.1",
-		"@wordpress/api-fetch": "8.2.0",
-		"@wordpress/data": "11.2.0",
-		"@wordpress/i18n": "7.2.0",
-		"@wordpress/notices": "6.2.0"
+		"@wordpress/api-fetch": "8.4.1",
+		"@wordpress/data": "11.4.1",
+		"@wordpress/i18n": "7.4.1",
+		"@wordpress/notices": "6.4.1"
 	},
 	"publishConfig": {
 		"access": "public"
