@@ -105,7 +105,6 @@ test('a crafted admin URL cannot reroute or change the method of the authenticat
 	};
 	const prepared = prepare(attack);
 	assert.deepEqual(prepared, {
-		email: 'filter@example.test',
 		page: 1,
 		per_page: 25,
 	});
@@ -188,8 +187,10 @@ test('validated hizzlewp_filters are merged and override direct field filters', 
 	);
 });
 
-test('direct datastore field filters retain date, numeric, exclusion, and null operations', () => {
-	const input = {
+test('raw URL field filters are ignored and field filters come only from hizzlewp_filters', () => {
+	const raw = {
+		email: 'untrusted@example.test',
+		status: 'pending',
 		email_not: ['blocked@example.test'],
 		created_before: '2027-01-01',
 		created_query: { after: '2026-01-01', inclusive: true },
@@ -198,9 +199,28 @@ test('direct datastore field filters retain date, numeric, exclusion, and null o
 		score_is_null: '0',
 		computed: 'ignored',
 	};
-	const expected = { ...input, page: 1, per_page: 25 };
-	delete expected.computed;
-	assert.deepEqual(prepare(input), expected);
+	assert.deepEqual(prepare(raw), { page: 1, per_page: 25 });
+	assert.deepEqual(
+		prepare({
+			...raw,
+			hizzlewp_filters: JSON.stringify({
+				email: 'selected@example.test',
+				email_not: 'blocked@example.test',
+				created_before: '2027-01-01',
+				score_min: '0',
+				score_max: '100',
+			}),
+		}),
+		{
+			email: 'selected@example.test',
+			email_not: 'blocked@example.test',
+			created_before: '2027-01-01',
+			score_min: '0',
+			score_max: '100',
+			page: 1,
+			per_page: 25,
+		}
+	);
 });
 
 test('missing or malformed filter JSON never allows transport controls through', () => {
@@ -208,6 +228,7 @@ test('missing or malformed filter JSON never allows transport controls through',
 		assert.deepEqual(
 			prepare({
 				hizzlewp_filters: filters,
+				email: 'untrusted@example.test',
 				rest_route: '/wp/v2/users',
 				_method: 'DELETE',
 				search: 'Alice',

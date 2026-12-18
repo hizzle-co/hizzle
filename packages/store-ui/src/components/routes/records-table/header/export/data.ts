@@ -1,5 +1,5 @@
 import apiFetch from '@wordpress/api-fetch';
-import { addQueryArgs } from '@wordpress/url';
+import { addCollectionQueryArgs as addQueryArgs } from '@hizzlewp/store';
 import { __, sprintf } from '@wordpress/i18n';
 import type { CollectionConfig } from '@hizzlewp/store';
 

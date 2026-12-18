@@ -32,6 +32,7 @@ import { Header } from './header';
 import { FiltersButton, useFilters, columnFiltersToFlatFilters } from './filters';
 import { ItemActions } from "./item-actions";
 import { SavedFiltersManager } from './saved-filters';
+import { prepareCollectionQuery } from './prepare-query';
 
 /**
  * Returns a prepared query.
@@ -50,7 +51,7 @@ export const usePreparedQuery = ( namespace: string, collection: string ): Recor
 	const { preparedFilters } = useFilters();
 
 	return useMemo( () => {
-		const preparedQuery: Record<string, any> = { ...query, ...preparedFilters };
+		const preparedQuery = prepareCollectionQuery( query, preparedFilters );
 
 		if ( !query.orderby && preferences?.sorting?.[ 0 ]?.id ) {
 			preparedQuery.orderby = preferences.sorting[ 0 ].id;
@@ -70,7 +71,6 @@ export const usePreparedQuery = ( namespace: string, collection: string ): Recor
 		if ( typeof preparedQuery.page === 'string' && !Number.isFinite( Number( preparedQuery.page ) ) ) {
 			delete preparedQuery.page;
 		}
-		delete preparedQuery.hizzlewp_filters;
 
 		// Reads and Refresh share these exact arguments; WordPress actions stay untouched.
 		return normalizeCollectionQuery( preparedQuery );

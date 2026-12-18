@@ -15,3 +15,5 @@
 
 - Normalize collection pagination at the store-UI boundary through usePreparedQuery so reads and Refresh use identical arguments. Keep WordPress resolution actions and selector hooks unchanged. Expose normalizeCollectionQuery for consumers that opt in; finish one normalized entry per covered page and page size.
 - Store-UI creation/import, bulk editing/deletion, and record forms honor resolved collection `permissions`; missing metadata preserves compatibility with older datastore versions. Keep record details and remote lifecycle actions available when editing is denied, and render record fields disabled without a Save action.
+
+- Store-UI URL queries accept only standard list controls directly. Read collection-field filters exclusively from validated `hizzlewp_filters`; never forward raw URL field names into authenticated REST queries.
