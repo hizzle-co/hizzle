@@ -24,15 +24,13 @@ const RecordActions: React.FC<{ namespace: string, collection: string, recordId:
     const { record } = useCollectionRecord( namespace, collection, recordId as number );
 
     return (
-        <Fill name={ `/${ namespace }/${ collection }/actions` }>
-            <ItemActions
-                actions={ record?.hizzlewp_actions }
-                namespace={ namespace }
-                collection={ collection }
-                id={ getRawValue( record?.id ) }
-                isOverview
-            />
-        </Fill >
+        <ItemActions
+            actions={ record?.hizzlewp_actions }
+            namespace={ namespace }
+            collection={ collection }
+            id={ getRawValue( record?.id ) }
+            isOverview
+        />
     );
 }
 
@@ -91,9 +89,8 @@ export const ViewRecord: React.FC = () => {
                 <RecordHeader />
             </Fill>
             <CheckRecord namespace={ namespace } collection={ collection } recordId={ recordId }>
-                <RecordActions namespace={ namespace } collection={ collection } recordId={ recordId } />
                 <Fill name={ `/${ namespace }/${ collection }/before-content` }>
-                    <Tabs />
+                    <Tabs actions={ <RecordActions namespace={ namespace } collection={ collection } recordId={ recordId } /> } />
                 </Fill>
                 <Outlet path="/:namespace/:collection/:recordId" />
             </CheckRecord>

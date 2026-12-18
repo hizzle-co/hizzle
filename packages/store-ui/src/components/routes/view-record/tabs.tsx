@@ -16,7 +16,7 @@ import { useProvidedCollectionConfig, useProvidedRecordId } from '@hizzlewp/stor
  * Allows the user to view a single inner record.
  *
  */
-export const Tabs = () => {
+export const Tabs = ( { actions }: { actions?: React.ReactNode } = {} ) => {
 
     // Prepare the state.
     const { config: { labels, tabs: schemaTabs, namespace, collection } } = useProvidedCollectionConfig();
@@ -54,30 +54,34 @@ export const Tabs = () => {
     // Display the update record screen.
     return (
         <ErrorBoundary>
-            { tabs.length > 1 ? (
-                <HStack
-                    as={ NavigableMenu }
-                    orientation="horizontal"
-                    className="hizzle-interface__header-menu"
-                    expanded={ false }
-                    spacing={ 0 }
-                    alignment="stretch"
-                    justify="flex-start"
-                    onNavigate={ onTabSelect }
-                    wrap
-                >
-                    { tabs.map( ( recordTab, index ) => (
-                        <Button
-                            key={ recordTab.name }
-                            isPressed={ recordTab.name === currentTab || ( !currentTab && 0 === index ) }
-                            onClick={ () => onTabSelect( index ) }
-                            __next40pxDefaultSize
-                        >
-                            { recordTab.title }
-                        </Button>
-                    ) ) }
-                </HStack>
-            ) : null }
+            <HStack className="hizzlewp-record-navigation" justify="flex-start" spacing={ 3 } wrap>
+                { tabs.length > 1 ? (
+                    <HStack
+                        as={ NavigableMenu }
+                        orientation="horizontal"
+                        className="hizzle-interface__header-menu"
+                        expanded={ false }
+                        spacing={ 0 }
+                        alignment="stretch"
+                        justify="flex-start"
+                        onNavigate={ onTabSelect }
+                        wrap
+                    >
+                        { tabs.map( ( recordTab, index ) => (
+                            <Button
+                                key={ recordTab.name }
+                                isPressed={ recordTab.name === currentTab || ( !currentTab && 0 === index ) }
+                                onClick={ () => onTabSelect( index ) }
+                                __next40pxDefaultSize
+                            >
+                                { recordTab.title }
+                            </Button>
+                        ) ) }
+                    </HStack>
+                ) : null }
+                { /* Actions sit beside navigation, outside its arrow-key tab selection. */ }
+                { actions }
+            </HStack>
         </ErrorBoundary >
     );
 };

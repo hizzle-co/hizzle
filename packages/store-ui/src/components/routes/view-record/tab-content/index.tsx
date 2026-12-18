@@ -16,6 +16,7 @@ import { useProvidedCollectionConfig, useProvidedRecordId } from '@hizzlewp/stor
  */
 import { RecordOverview } from "../overview";
 import { Table } from "./table";
+import { RecordTimeline } from "./timeline";
 
 /**
  * Displays a given inner tab.
@@ -42,9 +43,12 @@ export const TabContent = () => {
             return <RecordOverview />;
         }
 
-        switch ( tabs[ args.tabName ].type ) {
+        const tab = tabs[ args.tabName ];
+        switch ( tab.type ) {
             case 'table':
-                return <Table tab={ tabs[ args.tabName ] } { ...args } />;
+                return <Table tab={ tab } { ...args } />;
+            case 'timeline':
+                return <RecordTimeline tab={ tab } { ...args } />;
             default:
                 return (
                     <Slot
