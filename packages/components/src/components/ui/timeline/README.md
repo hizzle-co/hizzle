@@ -56,8 +56,10 @@ Loading and errors keep existing entries visible. Details are collapsed initiall
 with keyboard-accessible controls. Marker colors supplement titles and do not
 convey event meaning on their own. Logical CSS properties support RTL layouts.
 
-All events share a compact card surface. Run summaries may use `variant="card"`
-to identify their richer metadata while keeping the same surface and alignment.
+Routine events render without cards along a connected rail within each date group.
+Errors retain a tinted panel, and expanded details and logs use distinct surfaces.
+Run summaries may use `variant="card"` to identify their richer metadata without
+adding a card around the event.
 `status` and `meta` are plain React content; `action` is a separate navigation
 button. `logs` accepts plain strings in their recorded order and shows collapsed
 output with line numbers and Copy. Do not synthesize execution duration or log
