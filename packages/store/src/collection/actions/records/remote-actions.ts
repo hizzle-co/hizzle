@@ -2,6 +2,7 @@
  * WordPress dependencies
  */
 import apiFetch from '@wordpress/api-fetch';
+import { encodeRestSegment } from '../../request';
 
 /**
  * Internal dependencies
@@ -80,7 +81,7 @@ export const doRemoteCollectionRecordAction =
                 let error;
                 let hasError = false;
                 try {
-                    const path = `${ collectionConfig.baseURL }/${ recordId }/remote-action/${ action }`;
+                    const path = `${ collectionConfig.baseURL }/${ encodeRestSegment( recordId ) }/remote-action/${ encodeRestSegment( action ) }`;
 
                     response = await fetchHandler( {
                         path,

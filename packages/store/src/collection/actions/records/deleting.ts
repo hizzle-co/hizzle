@@ -2,7 +2,7 @@
  * WordPress dependencies
  */
 import apiFetch from '@wordpress/api-fetch';
-import { addQueryArgs } from '@wordpress/url';
+import { addCollectionQueryArgs as addQueryArgs, encodeRestSegment } from '../../request';
 
 /**
  * Internal dependencies
@@ -113,7 +113,7 @@ export const deleteCollectionRecord =
 
                 let hasError = false;
                 try {
-                    let path = `${ collectionConfig.baseURL }/${ recordId }`;
+                    let path = `${ collectionConfig.baseURL }/${ encodeRestSegment( recordId ) }`;
 
                     if ( query ) {
                         path = addQueryArgs( path, query );

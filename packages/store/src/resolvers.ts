@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-import { addQueryArgs } from '@wordpress/url';
+import { addCollectionQueryArgs as addQueryArgs, encodeRestSegment } from './collection/request';
 import apiFetch from '@wordpress/api-fetch';
 
 /**
@@ -123,7 +123,7 @@ export const getCollectionRecordTabContent =
 			}
 
 			const path = addQueryArgs(
-				`${ entityConfig.baseURL }/${ recordId }/${ tabName }`,
+				`${ entityConfig.baseURL }/${ encodeRestSegment( recordId ) }/${ encodeRestSegment( tabName ) }`,
 				{
 					...entityConfig.baseURLParams,
 					uniqid: getUniqueId(),
@@ -209,7 +209,7 @@ export const getCollectionRecord =
 
 				// eslint-disable-next-line @wordpress/no-unused-vars-before-return
 				const path = addQueryArgs(
-					entityConfig.baseURL + ( key ? '/' + key : '' ),
+					entityConfig.baseURL + ( key ? '/' + encodeRestSegment( key ) : '' ),
 					{
 						...entityConfig.baseURLParams,
 						uniqid: getUniqueId(),
@@ -550,7 +550,7 @@ export const getCollectionConfig =
 		async ( { dispatch } ) => {
 
 			const config = await apiFetch<CollectionConfig>( {
-				path: `/${ namespace }/v1/${ collection }/collection_schema`,
+				path: `/${ encodeRestSegment( namespace ) }/v1/${ encodeRestSegment( collection ) }/collection_schema`,
 			} );
 
 			if ( !config ) {
@@ -563,7 +563,7 @@ export const getCollectionConfig =
 				namespace,
 				collection,
 				props: config.schema || [],
-				baseURL: `/${ namespace }/v1/${ collection }`,
+				baseURL: `/${ encodeRestSegment( namespace ) }/v1/${ encodeRestSegment( collection ) }`,
 				baseURLParams: { context: DEFAULT_CONTEXT, uniqid: getUniqueId() },
 				transientEdits: {
 					selection: true,

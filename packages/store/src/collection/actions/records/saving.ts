@@ -7,7 +7,7 @@ import { v4 as uuid } from 'uuid';
  * WordPress dependencies
  */
 import apiFetch from '@wordpress/api-fetch';
-import { addQueryArgs } from '@wordpress/url';
+import { addCollectionQueryArgs as addQueryArgs, encodeRestSegment } from '../../request';
 
 /**
  * Internal dependencies
@@ -110,7 +110,7 @@ export const saveCollectionRecord =
                 let error;
                 let hasError = false;
                 try {
-                    const path = `${ collectionConfig.baseURL }${ recordId ? '/' + recordId : '' }`;
+                    const path = `${ collectionConfig.baseURL }${ recordId ? '/' + encodeRestSegment( recordId ) : '' }`;
 
                     updatedRecord = await fetchHandler( {
                         path: addQueryArgs( path, { context } ),
