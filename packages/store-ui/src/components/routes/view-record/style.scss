@@ -48,11 +48,14 @@
 }
 
 // Keep activity readable on wide admin screens without constraining tables or other timeline consumers.
-.hizzlewp-timeline.hizzlewp-record-timeline {
+.hizzlewp-record-card__timeline.components-card {
 	width: 100%;
 	max-width: 960px;
 	box-sizing: border-box;
 	margin-inline-end: auto;
+}
+
+.hizzlewp-timeline.hizzlewp-record-timeline {
 	padding-block: 8px;
 
 	.hizzlewp-timeline__group-heading h3 {

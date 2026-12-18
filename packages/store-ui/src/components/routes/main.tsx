@@ -60,9 +60,10 @@ const RefreshRecords = ( { namespace, collection } ) => {
  * @param {Object} props
  */
 const Layout = (): React.ReactNode => {
-	const { config: { namespace, collection, labels, routes, fills, permissions } } = useProvidedCollectionConfig();
+	const { config: { namespace, collection, labels, routes, fills, permissions, tabs } } = useProvidedCollectionConfig();
 	const { path, params } = useRoute();
 	const isRecord = !!params?.get( 'recordId' );
+	const card_type = isRecord ? tabs?.[ params?.get( 'tab' ) || 'overview' ]?.type || 'overview' : 'default';
 
 	const basePath = `/${ namespace }/${ collection }`;
 
@@ -160,7 +161,7 @@ const Layout = (): React.ReactNode => {
 			</HStack>
 			{ /* Record navigation lives outside the content card so tabs and content have separate surfaces. */ }
 			<Slot name={ `${ basePath }/before-content` } />
-			<Card isRounded={ false }>
+			<Card isRounded={ false } className={ `hizzlewp-record-card__${ card_type }` }>
 
 				<ErrorBoundary>
 					<Outlet path="/:namespace/:collection" />
