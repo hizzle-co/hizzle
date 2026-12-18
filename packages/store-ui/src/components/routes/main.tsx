@@ -113,8 +113,7 @@ const Layout = (): React.ReactNode => {
 							basePath !== path ? (
 								<>
 									<Button
-										variant={ isRecord ? 'secondary' : 'primary' }
-									size={ isRecord ? 'compact' : undefined }
+										variant="primary"
 										onClick={ goToCollectionIndex }
 										icon={ arrowLeft }
 										label={ labels?.view_items || 'View Items' }
