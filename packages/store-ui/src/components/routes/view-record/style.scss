@@ -1,0 +1,85 @@
+.hizzlewp-record-header {
+	min-width: 0;
+	max-width: 100%;
+	padding-block: 8px;
+
+	&__avatar {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 40px;
+		height: 40px;
+		overflow: hidden;
+		border: 1px solid #dbe2ea;
+		border-radius: 50%;
+		background: #e8edf3;
+		color: #475569;
+		font-size: 14px;
+		font-weight: 600;
+
+		img { width: 100%; height: 100%; object-fit: cover; }
+	}
+
+	&__details { min-width: 0; }
+	&__name,
+	&__email { overflow-wrap: anywhere; }
+}
+
+.hizzlewp-record-toolbar {
+	min-width: 0;
+	padding-block: 4px;
+
+	> .components-flex {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+}
+
+.hizzlewp-record-navigation .hizzlewp-records-item-actions .components-button {
+	border-radius: 6px;
+	svg { width: 20px; height: 20px; }
+}
+
+.hizzlewp-record-tabs-card.components-card {
+	border-radius: 8px;
+	box-shadow: none;
+}
+
+// Keep activity readable on wide admin screens without constraining tables or other timeline consumers.
+.hizzlewp-timeline.hizzlewp-record-timeline {
+	width: 100%;
+	max-width: 960px;
+	box-sizing: border-box;
+	margin-inline-end: auto;
+	padding-block: 8px;
+
+	.hizzlewp-timeline__group-heading h3 {
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+		color: #475569;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	.hizzlewp-timeline__content {
+		time {
+			font-variant-numeric: tabular-nums;
+		}
+	}
+
+	.hizzlewp-timeline__description {
+		font-size: 13px;
+		line-height: 1.6;
+
+		a {
+			text-decoration: none;
+		}
+	}
+
+}
+
