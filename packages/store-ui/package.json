@@ -3,7 +3,7 @@
 	"version": "1.5.0",
 	"description": "This package displays data provided by the `@hizzlewp/store` package.",
 	"scripts": {
-		"test:security": "npm run test:security --workspace=@hizzlewp/components",
+		"test:security": "node --test test/collection-query-security.cjs && npm run test:security --workspace=@hizzlewp/store && npm run test:security --workspace=@hizzlewp/components",
 		"test:timeline": "node --test test/timeline-tabs.cjs"
 	},
 	"author": "picocodes",

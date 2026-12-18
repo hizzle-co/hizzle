@@ -42,5 +42,8 @@
 	"sideEffects": false,
 	"publishConfig": {
 		"access": "public"
+	},
+	"scripts": {
+		"test:security": "node --test test/request-security.cjs"
 	}
 }
