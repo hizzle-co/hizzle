@@ -105,8 +105,9 @@ jobs:
           echo "Packagist update triggered successfully"
 
       - name: Publish packages
+        # Resolve the locally installed CLI and fail the release if npm publishing fails.
         run: |
-          lerna publish from-package --no-private --yes || true
+          npx --no-install lerna publish from-package --no-private --yes
 
       - name: Release
         uses: softprops/action-gh-release@v3
