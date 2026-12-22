@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import React, { useCallback } from 'react';
+import React, { useRef } from 'react';
 
 /**
  * Wordpress dependancies.
@@ -77,21 +77,59 @@ export const InputSetting: React.FC<InputSettingProps> = ( {
 	isPressEnterToChange = true,
 	...attributes
 } ) => {
-	// On add merge tag...
-	const onMergeTagClick = useCallback(
-		( mergeTag ) => {
-			// Add the merge tag to the value.
-			if ( attributes.onChange ) {
-				// @ts-expect-error Event handler is not needed.
-				attributes.onChange(
-					attributes.value
-						? `${ attributes.value } ${ mergeTag }`.trim()
-						: mergeTag
-				);
+	const inputRef = useRef<HTMLInputElement>(null);
+	const selectionRef = useRef<{
+		value: string;
+		start: number;
+		end: number;
+		saved: typeof attributes.value;
+	} | null>(null);
+
+	/** Capture the draft and selection before the picker takes focus from the field. */
+	function handleBlur(event: React.FocusEvent<HTMLInputElement>) {
+		const { value, selectionStart, selectionEnd } = event.currentTarget;
+		selectionRef.current = {
+			value,
+			start: selectionStart ?? value.length,
+			end: selectionEnd ?? value.length,
+			saved: attributes.value,
+		};
+		attributes.onBlur?.(event);
+	}
+
+	/** Inserts exactly the chosen tag and returns the caret to the field. */
+	function onMergeTagClick(mergeTag: string) {
+		const input = inputRef.current;
+		const selection = selectionRef.current;
+		selectionRef.current = null;
+		const useSelection =
+			selection &&
+			(selection.saved === attributes.value ||
+				selection.value === attributes.value);
+		const value = useSelection
+			? selection.value
+			: (input?.value ?? attributes.value ?? '');
+		const start = useSelection
+			? selection.start
+			: (input?.selectionStart ?? value.length);
+		const end = useSelection
+			? selection.end
+			: (input?.selectionEnd ?? value.length);
+		const nextValue = value.slice(0, start) + mergeTag + value.slice(end);
+
+		// @ts-expect-error The tag picker does not produce a native input event.
+		attributes.onChange?.(nextValue);
+		input?.ownerDocument.defaultView?.requestAnimationFrame(() => {
+			if (inputRef.current !== input || input.value !== nextValue) {
+				return;
 			}
-		},
-		[ attributes.value, attributes.onChange ]
-	);
+			input.focus();
+			if (input.selectionStart !== null) {
+				const caret = start + mergeTag.length;
+				input.setSelectionRange(caret, caret);
+			}
+		});
+	}
 
 	const mergeTagSuffix = useMergeTags( {
 		availableSmartTags,
@@ -173,6 +211,8 @@ export const InputSetting: React.FC<InputSettingProps> = ( {
 	return (
 		<InputControl
 			{ ...attributes }
+			ref={ inputRef }
+			onBlur={ handleBlur }
 			type={ inputTypes.includes( setting.type ) ? setting.type : 'text' }
 			placeholder={ setting.placeholder ? setting.placeholder : '' }
 			isPressEnterToChange={ isPressEnterToChange }
