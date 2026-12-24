@@ -117,7 +117,7 @@ const LoadedSection = () => {
 				} }
 			>
 				{ 1 < tabs.length && (
-					<NavigationBar label={ __( 'Settings sections' ) } className="hizzlewp-settings__tabs" fullWidth>
+					<NavigationBar label="Settings sections" className="hizzlewp-settings__tabs" fullWidth>
 						<HStack
 							as={ NavigableMenu }
 							role="presentation"

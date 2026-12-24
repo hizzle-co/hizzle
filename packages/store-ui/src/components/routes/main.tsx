@@ -140,7 +140,7 @@ const Layout = (): React.ReactNode => {
 				<ErrorBoundary>
 					{ actions.length > 0 ? (
 						<NavigationBar
-							label={ __( 'Collection actions' ) }
+							label="Collection actions"
 							className="hizzle-store-ui__header-menu"
 							expanded={ false }
 						>
