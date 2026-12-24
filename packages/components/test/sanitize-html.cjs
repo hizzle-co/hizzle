@@ -41,12 +41,12 @@ before( async () => {
 
 after( async () => browser?.close() );
 
-const inspect = html => page.evaluate( input => {
+const inspect = ( html, forbidTags ) => page.evaluate( ( input, tags ) => {
 	const cell = document.createElement( 'div' );
-	cell.innerHTML = window.sanitizeHtml( input );
+	cell.innerHTML = window.sanitizeHtml( input, tags );
 	document.body.replaceChildren( cell );
 	return { html: cell.innerHTML, text: cell.textContent };
-}, html );
+}, html, forbidTags );
 
 test( 'removes executable content from interpolated click lists and rendered fields', async () => {
 	const dirty = '<img src=x onerror="window.__cellXss = true"><svg onload="window.__cellXss = true"></svg><script>window.__cellXss = true</script><a href="javascript:window.__cellXss = true">click</a> - yesterday';
@@ -73,6 +73,15 @@ test( 'handles absent and numeric values and escaped literal markup', async () =
 	assert.equal( ( await inspect( 0 ) ).text, '0' );
 	assert.equal( ( await inspect( '&lt;img src=x onerror=alert(1)&gt;' ) ).text, '<img src=x onerror=alert(1)>' );
 	assert.doesNotMatch( ( await inspect( '<style>body { display:none }</style>Visible' ) ).html, /<style/i );
+} );
+
+test( 'allows callers to replace the forbidden tags while keeping HTML sanitization', async () => {
+	const input = '<p>Preview</p><style>.preview { color: red }</style><svg></svg><script></script>';
+	const { html } = await inspect( input, [ 'p' ] );
+	assert.match( html, /<style>/ );
+	assert.doesNotMatch( html, /<p>|<svg|<script/ );
+	assert.match( ( await inspect( input, [] ) ).html, /<p>Preview<\/p><style>/ );
+	assert.doesNotMatch( ( await inspect( input ) ).html, /<style>/ );
 } );
 
 test( 'preserves overview and settings formatting while removing active content', async () => {
