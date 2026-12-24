@@ -8,6 +8,7 @@ import React, { useMemo } from 'react';
  */
 import {
 	NavigableMenu,
+	__experimentalHStack as HStack,
 	__experimentalVStack as VStack,
 	Button,
 	Spinner,
@@ -19,8 +20,8 @@ import { useViewportMatch } from '@wordpress/compose';
 /**
  * HizzleWP dependencies.
  */
-import { Setting, ErrorBoundary, ISetting } from '@hizzlewp/components';
-import { updatePath, useRoute } from '@hizzlewp/history';
+import { Setting, ErrorBoundary, ISetting, NavigationBar } from '@hizzlewp/components';
+import { getNewPath, updatePath, useRoute } from '@hizzlewp/history';
 
 /**
  * Local dependencies
@@ -116,28 +117,36 @@ const LoadedSection = () => {
 				} }
 			>
 				{ 1 < tabs.length && (
-					<NavigableMenu
-						className="hizzlewp-settings__tabs"
-						orientation={ isSmallScreen ? 'vertical' : 'horizontal' }
-						onNavigate={ ( index ) => updatePath( tabs[ index ].path ) }
-						as="div"
-						style={ {
-							backgroundColor: '#fff',
-							position: 'relative',
-							border: '1px solid var(--wpds-color-stroke-surface-neutral, #ddd)',
-						} }
-					>
-						{ tabs.map( ( _tab ) => (
-							<Button
-								key={ _tab.path }
-								onClick={ () => updatePath( _tab.path ) }
-								className={ `components-tab-panel__tabs-item ${ tab === _tab.name ? 'is-active' : '' }` }
-								aria-selected={ tab === _tab.name }
-							>
-								{ _tab.title }
-							</Button>
-						) ) }
-					</NavigableMenu>
+					<NavigationBar label={ __( 'Settings sections' ) } className="hizzlewp-settings__tabs" fullWidth>
+						<HStack
+							as={ NavigableMenu }
+							role="presentation"
+							orientation={ isSmallScreen ? 'vertical' : 'horizontal' }
+							onNavigate={ ( index ) => updatePath( tabs[ index ].path ) }
+							justify="flex-start"
+							spacing={ 1 }
+							wrap
+						>
+							{ tabs.map( ( item ) => (
+								<Button
+									key={ item.path }
+									href={ getNewPath( {}, item.path ) }
+									variant="tertiary"
+									aria-current={ tab === item.name ? 'page' : undefined }
+									onClick={ ( event ) => {
+										if (
+											event.defaultPrevented || event.button !== 0 || event.metaKey ||
+											event.ctrlKey || event.shiftKey || event.altKey
+										) return;
+										event.preventDefault();
+										updatePath( item.path );
+									} }
+								>
+									{ item.title }
+								</Button>
+							) ) }
+						</HStack>
+					</NavigationBar>
 				) }
 
 				{ currentTab && (
