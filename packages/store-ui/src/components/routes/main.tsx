@@ -142,6 +142,7 @@ const Layout = (): React.ReactNode => {
 						<NavigationBar
 							label={ __( 'Collection actions' ) }
 							className="hizzle-store-ui__header-menu"
+							expanded={ false }
 						>
 							<HStack
 								as={ NavigableMenu }
