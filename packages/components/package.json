@@ -34,10 +34,10 @@
 		"build-types/"
 	],
 	"dependencies": {
-		"@wordpress/api-fetch": "8.2.0",
-		"@wordpress/components": "45.0.0",
-		"@wordpress/date": "6.2.0",
-		"@wordpress/url": "5.2.0",
+		"@wordpress/api-fetch": "8.4.1",
+		"@wordpress/components": "45.2.1",
+		"@wordpress/date": "6.4.1",
+		"@wordpress/url": "5.4.1",
 		"dompurify": "^3.4.18"
 	},
 	"peerDependencies": {
