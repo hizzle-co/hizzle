@@ -1,6 +1,6 @@
 {
 	"name": "@hizzlewp/settings",
-	"version": "1.5.1",
+	"version": "1.5.2",
 	"description": "Display a settings page",
 	"author": "picocodes",
 	"license": "GPL-2.0-or-later",
@@ -29,9 +29,9 @@
 		"build-types/"
 	],
 	"dependencies": {
-		"@hizzlewp/components": "^1.7.1",
-		"@hizzlewp/history": "^1.5.1",
-		"@hizzlewp/interface": "^1.7.1",
+		"@hizzlewp/components": "^1.7.2",
+		"@hizzlewp/history": "^1.5.2",
+		"@hizzlewp/interface": "^1.7.2",
 		"@wordpress/api-fetch": "8.2.0",
 		"@wordpress/data": "11.2.0",
 		"@wordpress/i18n": "7.2.0",

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.2](https://github.com/hizzle-co/hizzle/compare/%40hizzlewp%2Fdependency-extraction-webpack-plugin%401.1.0...%40hizzlewp%2Fdependency-extraction-webpack-plugin%401.8.2) (2026-12-24)
+
+### Bug Fixes
+
+* Don't minize npm releases ([cfdbbdb](https://github.com/hizzle-co/hizzle/commit/cfdbbdbf70ba971cf4b507bffa6f404378991b76))
+
+### Features
+
+* Add composer ([9b2c1a9](https://github.com/hizzle-co/hizzle/commit/9b2c1a94a414d9d49a9460661ab0a5056283c387))
+
+
 ## [1.8.1](https://github.com/hizzle-co/hizzle/compare/%40hizzlewp%2Fdependency-extraction-webpack-plugin%401.1.0...%40hizzlewp%2Fdependency-extraction-webpack-plugin%401.8.1) (2026-12-18)
 
 ### Bug Fixes
