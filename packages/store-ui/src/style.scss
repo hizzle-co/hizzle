@@ -75,23 +75,6 @@
 	box-sizing: content-box;
 }
 
-.hizzle-store-ui__header-menu {
-	& .components-button {
-		border-radius: 0;
-		transition: background-color var(--hizzle-transition), color var(--hizzle-transition);
-
-		+.components-button {
-			margin-left: -1px;
-		}
-
-		&.is-secondary {
-			--wp-components-color-accent: #e0e0e0;
-			color: #1e1e1e;
-			background-color: rgba(var(--wp-admin-theme-color--rgb), 0.04);
-		}
-	}
-}
-
 .interface-interface-skeleton__footer {
 	z-index: 100;
 

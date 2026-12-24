@@ -25,7 +25,7 @@ import { useDispatch } from '@wordpress/data';
 /**
  * HizzleWP dependencies.
  */
-import { ErrorBoundary, sanitizeHtml } from '@hizzlewp/components';
+import { ErrorBoundary, NavigationBar, sanitizeHtml } from '@hizzlewp/components';
 import { Outlet, useRoute, updatePath } from '@hizzlewp/history';
 import { CollectionProvider, useProvidedCollectionConfig, store as hizzleStore } from '@hizzlewp/store';
 
@@ -88,7 +88,7 @@ const Layout = (): React.ReactNode => {
 				actions.push( {
 					text: title,
 					onClick: !extra.href ? () => updatePath( route ) : undefined,
-					variant: 'secondary',
+					variant: 'tertiary',
 					...extra,
 				} );
 			} );
@@ -139,21 +139,27 @@ const Layout = (): React.ReactNode => {
 				</ErrorBoundary>
 				<ErrorBoundary>
 					{ actions.length > 0 ? (
-						<HStack
-							as={ NavigableMenu }
-							orientation="horizontal"
+						<NavigationBar
+							label={ __( 'Collection actions' ) }
 							className="hizzle-store-ui__header-menu"
-							expanded={ false }
-							spacing={ 0 }
-							alignment="stretch"
-							wrap
 						>
-							{ actions.map( ( action ) => (
-								<ErrorBoundary key={ action.text }>
-									<Button __next40pxDefaultSize { ...action } />
-								</ErrorBoundary>
-							) ) }
-						</HStack>
+							<HStack
+								as={ NavigableMenu }
+								role="presentation"
+								orientation="both"
+								expanded={ false }
+								spacing={ 1 }
+								justify="flex-start"
+								style={ { minWidth: 0, maxWidth: '100%' } }
+								wrap
+							>
+								{ actions.map( ( action ) => (
+									<ErrorBoundary key={ action.text }>
+										<Button __next40pxDefaultSize { ...action } />
+									</ErrorBoundary>
+								) ) }
+							</HStack>
+						</NavigationBar>
 					) : (
 						<Slot name={ `${ basePath }/actions` } />
 					) }
