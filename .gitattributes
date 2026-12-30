@@ -5,6 +5,7 @@ packages/ export-ignore
 scripts/ export-ignore
 tools/ export-ignore
 .eslintrc.js export-ignore
+eslint.config.js export-ignore
 .gitignore export-ignore
 .gitattributes export-ignore
 .prettierrc export-ignore
@@ -12,6 +13,7 @@ index.php export-ignore
 lerna.json export-ignore
 package.json export-ignore
 package-lock.json export-ignore
+renovate.json export-ignore
 requirements.md export-ignore
 tsconfig.json export-ignore
 tsconfig.base.json export-ignore
@@ -21,5 +23,6 @@ index-exports.json export-ignore
 index-ast.json export-ignore
 .prettierrc.js export-ignore
 .prettierignore export-ignore
+AGENTS.md export-ignore
 README.md export-ignore
 babel.config.js export-ignore
