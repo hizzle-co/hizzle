@@ -1,4 +1,5 @@
 - Keep these instructions current
+- Keep `archive.exclude` in `composer.json` and `export-ignore` in `.gitattributes` in sync. Add, change, or remove exclusions in both files together. Before releasing or changing packaging rules, compare the two lists and verify that both `composer archive` and `git archive` omit the excluded files and retain all runtime files. Composer installs this package from GitHub ZIPs, which use Git archive rules.
 - Place record actions immediately after the tabs in the same wrapping row, outside the tab NavigableMenu so arrow-key navigation cannot select a destructive action. Keep actions available for records without additional tabs.
 - Prefer existing WordPress layout/typography primitives and shared Hizzle components over custom markup and CSS when they provide the needed behavior (e.g. HStack, VStack, Heading, Text, and Badge in record headers).
 - Timeline date groups omit the event count when there is only one entry.
